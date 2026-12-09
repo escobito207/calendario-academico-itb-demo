@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario Académico ITB</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Calendario Académico ITB</h1>
+    <p>Gestión de clases, tareas, exámenes y eventos (Arquitectura MVC)</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel">
+      <h2 id="titulo-form">Agregar evento</h2>
+      <form id="form-evento">
+        <input type="hidden" id="evento-id">
+
+        <label for="titulo">Título del evento</label>
+        <input type="text" id="titulo" placeholder="Ej: Examen de Seminario" required>
+
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" required>
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria">
+          <option value="Examen">Examen</option>
+          <option value="Tarea">Tarea</option>
+          <option value="Clase">Clase</option>
+          <option value="Evento ITB">Evento ITB</option>
+        </select>
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" rows="3" placeholder="Detalles opcionales..."></textarea>
+
+        <div class="acciones-form">
+          <button type="submit" id="btn-guardar">Guardar evento</button>
+          <button type="button" id="btn-cancelar" class="secundario oculto">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Eventos programados</h2>
+      <div class="filtros">
+        <select id="filtro-categoria">
+          <option value="Todas">Todas las categorías</option>
+          <option value="Examen">Examen</option>
+          <option value="Tarea">Tarea</option>
+          <option value="Clase">Clase</option>
+          <option value="Evento ITB">Evento ITB</option>
+        </select>
+        <input type="text" id="filtro-busqueda" placeholder="Buscar por título...">
+      </div>
+
+      <div id="lista-eventos" class="lista-eventos"></div>
+    </section>
+  </main>
+
+  <script src="model/EventoModel.js"></script>
+  <script src="view/CalendarioView.js"></script>
+  <script src="controller/CalendarioController.js"></script>
+</body>
+</html>
